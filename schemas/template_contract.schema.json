@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "template_contract.schema.json",
+  "title": "TemplateContract (inspect_template.py output)",
+  "description": "Documentation schema for the OOXML analysis of a target template.",
+  "type": "object",
+  "properties": {
+    "template_path": {"type": "string"},
+    "slide_size": {
+      "type": "object",
+      "properties": {
+        "width_in": {"type": "number"}, "height_in": {"type": "number"},
+        "width_pt": {"type": "number"}, "height_pt": {"type": "number"}
+      }
+    },
+    "safe_area": {
+      "type": "object",
+      "properties": {"left_in": {"type": "number"}, "top_in": {"type": "number"}, "right_in": {"type": "number"}, "bottom_in": {"type": "number"}}
+    },
+    "content_region": {
+      "type": "object",
+      "properties": {"left_in": {"type": "number"}, "top_in": {"type": "number"}, "right_in": {"type": "number"}, "bottom_in": {"type": "number"}}
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "colors": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
+        "fonts": {"type": "object"}
+      }
+    },
+    "masters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "index": {"type": "integer"}, "name": {"type": "string"},
+          "placeholders": {"type": "array"},
+          "layouts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {"type": "integer"}, "name": {"type": "string"},
+                "tags": {"type": "array", "items": {"type": "string"}},
+                "placeholders": {"type": "array"},
+                "shape_count": {"type": "integer"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "existing_slides": {"type": "array"},
+    "starting_deck": {"type": ["object", "null"]}
+  }
+}

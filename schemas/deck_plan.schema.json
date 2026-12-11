@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "deck_plan.schema.json",
+  "title": "DeckPlan intermediate representation (IR)",
+  "description": "Every slide the builder renders must be fully described here. This is the auditable contract between content planning (Agent) and deterministic rendering (build_or_adapt_deck.py).",
+  "type": "object",
+  "required": ["case_id", "slides"],
+  "additionalProperties": true,
+  "properties": {
+    "case_id": {"type": "string", "description": "Must equal case.json case_id."},
+    "title": {"type": "string"},
+    "audience": {"type": ["string", "null"]},
+    "time_minutes": {"type": ["number", "null"]},
+    "language": {"type": ["string", "null"]},
+    "target_slide_count": {"type": ["integer", "null"]},
+    "mode": {"type": "string", "enum": ["build", "adapt"], "description": "build = new deck from template; adapt = migrate a starting deck."},
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slide_index", "slide_type", "claim"],
+        "additionalProperties": true,
+        "properties": {
+          "slide_index": {"type": "integer", "minimum": 1},
+          "slide_type": {
+            "type": "string",
+            "enum": ["cover", "agenda", "background", "motivation", "problem", "methods", "experiments", "results", "analysis", "limitations", "conclusion", "references", "section_header", "custom"]
+          },
+          "title": {"type": "string"},
+          "layout_index": {"type": "integer", "minimum": 0},
+          "layout_name": {"type": "string"},
+          "master_index": {"type": "integer", "minimum": 0, "default": 0},
+          "claim": {"type": "string", "description": "One-page core claim; drives the whole page."},
+          "bullets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "additionalProperties": true,
+              "properties": {
+                "text": {"type": "string"},
+                "level": {"type": "integer", "minimum": 0, "maximum": 4, "default": 0}
+              }
+            }
+          },
+          "figures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id"],
+              "additionalProperties": true,
+              "properties": {
+                "id": {"type": "string"},
+                "source": {"type": ["string", "null"]},
+                "image_path": {"type": ["string", "null"]},
+                "caption": {"type": ["string", "null"]},
+                "strategy": {"type": "string", "enum": ["contain", "crop", "none"], "default": "contain"},
+                "crop_box": {"type": ["array", "null"], "description": "[x0,y0,x1,y1] in PDF points for crop extraction"}
+              }
+            }
+          },
+          "speaker_notes": {"type": "string"},
+          "evidence_refs": {
+            "type": "array",
+            "description": "Page-level provenance: at least one non-empty entry required per slide.",
+            "items": {
+              "type": "object",
+              "required": ["source_file"],
+              "additionalProperties": true,
+              "properties": {
+                "source_file": {"type": "string"},
+                "page": {"type": ["integer", "null"]},
+                "section": {"type": ["string", "null"]},
+                "figure_or_table_id": {"type": ["string", "null"]},
+                "verbatim_anchor": {"type": ["string", "null"], "description": "Key number/short verbatim fragment backing the claim."},
+                "uncertainty": {"type": ["string", "null"], "description": "Honest uncertainty / scope of this evidence."}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

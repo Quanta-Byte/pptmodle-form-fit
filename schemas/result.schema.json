@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "result.schema.json",
+  "title": "Result (final /app/output/result.json)",
+  "description": "Structured result per case. case_id, status, sources, uncertainty and change_records are mandatory; artifacts map generated files to their provenance. output_contract echoes the fields required by the case.",
+  "type": "object",
+  "required": ["case_id", "status", "sources", "uncertainty", "change_records", "artifacts"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["success", "partial", "failed", "stuck"]},
+    "output_contract": {"type": ["object", "array", "null"]},
+    "sources": {"type": "array", "items": {"type": "object"}},
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "change_records": {"type": "array", "items": {"type": "object"}},
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "pptx": {"type": ["string", "null"]},
+        "pdf": {"type": ["string", "null"]},
+        "previews": {"type": "array", "items": {"type": "string"}},
+        "deck_plan": {"type": ["string", "null"]},
+        "source_index": {"type": ["string", "null"]},
+        "template_contract": {"type": ["string", "null"]},
+        "audit_report": {"type": ["string", "null"]}
+      }
+    },
+    "audit_summary": {"type": "object"}
+  }
+}
